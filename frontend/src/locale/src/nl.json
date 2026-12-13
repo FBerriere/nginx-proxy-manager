@@ -632,6 +632,18 @@
 	"options": {
 		"defaultMessage": "Opties"
 	},
+	"passthrough-host": {
+		"defaultMessage": "Passthrough Host"
+	},
+	"passthrough-host.help": {
+		"defaultMessage": "TLS-verbindingen op poort 443 voor deze namen gaan ongewijzigd naar deze host. Het certificaat moet op die host zelf staan."
+	},
+	"passthrough-host.offline": {
+		"defaultMessage": "Opgeslagen, maar nginx aanvaardde de configuratie met deze host niet. Zie de kolom Status."
+	},
+	"passthrough-hosts": {
+		"defaultMessage": "Passthrough Hosts"
+	},
 	"password": {
 		"defaultMessage": "Wachtwoord"
 	},

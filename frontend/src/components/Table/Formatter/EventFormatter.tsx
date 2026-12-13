@@ -1,4 +1,4 @@
-import { IconArrowsCross, IconBolt, IconBoltOff, IconDisc, IconLock, IconShield, IconUser } from "@tabler/icons-react";
+import { IconArrowsCross, IconArrowsRightLeft, IconBolt, IconBoltOff, IconDisc, IconLock, IconShield, IconUser } from "@tabler/icons-react";
 import cn from "classnames";
 import type { AuditLog } from "src/api/backend";
 import { useLocaleState } from "src/context";
@@ -12,6 +12,7 @@ const getEventValue = (event: AuditLog) => {
 		case "proxy-host":
 		case "redirection-host":
 		case "dead-host":
+		case "passthrough-host":
 			return event.meta?.domainNames?.join(", ") || "N/A";
 		case "stream":
 			return event.meta?.incomingPort || "N/A";
@@ -51,6 +52,9 @@ const getIcon = (row: AuditLog) => {
 			break;
 		case "stream":
 			ico = <IconDisc size={16} className={c} />;
+			break;
+		case "passthrough-host":
+			ico = <IconArrowsRightLeft size={16} className={c} />;
 			break;
 		case "access-list":
 			ico = <IconLock size={16} className={c} />;

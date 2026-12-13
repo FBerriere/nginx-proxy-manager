@@ -5,5 +5,9 @@ set -e
 
 . /usr/bin/common.sh
 
+# nginx is not running at this point, so a socket file here was left behind by one that did not
+# exit cleanly, and would stop this one from binding to it
+rm -f /run/nginx/npm-https.sock /run/nginx/npm-passthrough.sock
+
 log_info 'Starting nginx ...'
 exec s6-setuidgid "$PUID:$PGID" nginx

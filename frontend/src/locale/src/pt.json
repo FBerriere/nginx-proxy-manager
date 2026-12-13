@@ -473,6 +473,18 @@
 	"options": {
 		"defaultMessage": "Opções"
 	},
+	"passthrough-host": {
+		"defaultMessage": "Passthrough Host"
+	},
+	"passthrough-host.help": {
+		"defaultMessage": "As ligações TLS na porta 443 para estes nomes são entregues a este host sem alterações. O certificado tem de estar instalado nesse host."
+	},
+	"passthrough-host.offline": {
+		"defaultMessage": "Guardado, mas o nginx não aceitou a configuração com este host. Veja a coluna Estado."
+	},
+	"passthrough-hosts": {
+		"defaultMessage": "Passthrough Hosts"
+	},
 	"password": {
 		"defaultMessage": "Palavra-passe"
 	},

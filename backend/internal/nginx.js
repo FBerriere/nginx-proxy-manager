@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import _ from "lodash";
 import errs from "../lib/error.js";
 import { assertAccessListRenderable, assertHostRenderable, isTokenSafe, unsafeValueError } from "../lib/nginx-values.js";
+import { isActive as sniPassthroughActive } from "../lib/sni-passthrough.js";
 import utils from "../lib/utils.js";
 import { debug, nginx as logger } from "../logger.js";
 import accessListModel from "../models/access_list.js";
@@ -317,6 +318,9 @@ const internalNginx = {
 
 			// Set the IPv6 setting for the host
 			host.ipv6 = internalNginx.ipv6Enabled();
+
+			// With SNI passthrough active the stream module owns port 443, see lib/sni-passthrough.js
+			host.sni_passthrough = sniPassthroughActive();
 
 			locationsPromise
 				.then(() => {

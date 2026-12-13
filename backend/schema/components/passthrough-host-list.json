@@ -1,0 +1,7 @@
+{
+	"type": "array",
+	"description": "Passthrough Hosts list",
+	"items": {
+		"$ref": "./passthrough-host-object.json"
+	}
+}

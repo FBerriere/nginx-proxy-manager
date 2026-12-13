@@ -53,6 +53,10 @@
 			"description": "Endpoints related to Streams"
 		},
 		{
+			"name": "passthrough-hosts",
+			"description": "Endpoints related to Passthrough Hosts"
+		},
+		{
 			"name": "reports",
 			"description": "Endpoints for viewing reports"
 		},
@@ -274,6 +278,35 @@
 		"/nginx/streams/{streamID}/disable": {
 			"post": {
 				"$ref": "./paths/nginx/streams/streamID/disable/post.json"
+			}
+		},
+		"/nginx/passthrough-hosts": {
+			"get": {
+				"$ref": "./paths/nginx/passthrough-hosts/get.json"
+			},
+			"post": {
+				"$ref": "./paths/nginx/passthrough-hosts/post.json"
+			}
+		},
+		"/nginx/passthrough-hosts/{hostID}": {
+			"get": {
+				"$ref": "./paths/nginx/passthrough-hosts/hostID/get.json"
+			},
+			"put": {
+				"$ref": "./paths/nginx/passthrough-hosts/hostID/put.json"
+			},
+			"delete": {
+				"$ref": "./paths/nginx/passthrough-hosts/hostID/delete.json"
+			}
+		},
+		"/nginx/passthrough-hosts/{hostID}/enable": {
+			"post": {
+				"$ref": "./paths/nginx/passthrough-hosts/hostID/enable/post.json"
+			}
+		},
+		"/nginx/passthrough-hosts/{hostID}/disable": {
+			"post": {
+				"$ref": "./paths/nginx/passthrough-hosts/hostID/disable/post.json"
 			}
 		},
 		"/reports/hosts": {

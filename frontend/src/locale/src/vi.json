@@ -632,6 +632,18 @@
 	"options": {
 		"defaultMessage": "Tùy chọn"
 	},
+	"passthrough-host": {
+		"defaultMessage": "Máy chủ chuyển tiếp TLS"
+	},
+	"passthrough-host.help": {
+		"defaultMessage": "Kết nối TLS trên cổng 443 cho các tên này được chuyển nguyên vẹn đến máy chủ này. Chứng chỉ phải được cài trên chính máy chủ đó."
+	},
+	"passthrough-host.offline": {
+		"defaultMessage": "Đã lưu, nhưng nginx không chấp nhận cấu hình có máy chủ này. Xem cột Trạng thái."
+	},
+	"passthrough-hosts": {
+		"defaultMessage": "Máy chủ chuyển tiếp TLS"
+	},
 	"password": {
 		"defaultMessage": "Mật khẩu"
 	},

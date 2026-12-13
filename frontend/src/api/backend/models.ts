@@ -226,6 +226,20 @@ export interface Stream {
 	certificate?: Certificate;
 }
 
+export interface PassthroughHost {
+	id: number;
+	createdOn: string;
+	modifiedOn: string;
+	ownerUserId: number;
+	domainNames: string[];
+	forwardingHost: string;
+	forwardingPort: number;
+	meta: Record<string, any>;
+	enabled: boolean;
+	// Expansions:
+	owner?: User;
+}
+
 export interface Setting {
 	id: string;
 	name?: string;

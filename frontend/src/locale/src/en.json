@@ -632,6 +632,18 @@
 	"options": {
 		"defaultMessage": "Options"
 	},
+	"passthrough-host": {
+		"defaultMessage": "Passthrough Host"
+	},
+	"passthrough-host.help": {
+		"defaultMessage": "TLS connections on port 443 for these names are handed to this host untouched. It must hold the certificate itself."
+	},
+	"passthrough-host.offline": {
+		"defaultMessage": "Saved, but nginx did not accept the configuration with this host in it. See the Status column."
+	},
+	"passthrough-hosts": {
+		"defaultMessage": "Passthrough Hosts"
+	},
 	"password": {
 		"defaultMessage": "Password"
 	},

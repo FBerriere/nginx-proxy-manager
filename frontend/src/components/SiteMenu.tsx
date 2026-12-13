@@ -63,6 +63,11 @@ const menuItems: MenuItem[] = [
 				permission: VIEW,
 			},
 			{
+				to: "/nginx/passthrough",
+				label: "passthrough-hosts",
+				permissionSection: ADMIN,
+			},
+			{
 				to: "/nginx/404",
 				label: "dead-hosts",
 				permissionSection: DEAD_HOSTS,

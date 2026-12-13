@@ -632,6 +632,18 @@
 	"options": {
 		"defaultMessage": "Valikud"
 	},
+	"passthrough-host": {
+		"defaultMessage": "Läbilaske-host"
+	},
+	"passthrough-host.help": {
+		"defaultMessage": "Nende nimede TLS-ühendused pordil 443 antakse sellele hostile muutmata edasi. Sertifikaat peab olema paigaldatud sellesse hosti."
+	},
+	"passthrough-host.offline": {
+		"defaultMessage": "Salvestatud, kuid nginx ei võtnud selle hostiga seadistust vastu. Vaata veergu Olek."
+	},
+	"passthrough-hosts": {
+		"defaultMessage": "Läbilaske-hostid"
+	},
 	"password": {
 		"defaultMessage": "Parool"
 	},
