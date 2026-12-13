@@ -309,6 +309,19 @@
 				"$ref": "./paths/nginx/passthrough-hosts/hostID/disable/post.json"
 			}
 		},
+		"/nginx/passthrough-hosts/{hostID}/sync-secret": {
+			"post": {
+				"$ref": "./paths/nginx/passthrough-hosts/hostID/sync-secret/post.json"
+			},
+			"delete": {
+				"$ref": "./paths/nginx/passthrough-hosts/hostID/sync-secret/delete.json"
+			}
+		},
+		"/nginx/passthrough-hosts/{hostID}/certificate": {
+			"get": {
+				"$ref": "./paths/nginx/passthrough-hosts/hostID/certificate/get.json"
+			}
+		},
 		"/reports/hosts": {
 			"get": {
 				"$ref": "./paths/reports/hosts/get.json"

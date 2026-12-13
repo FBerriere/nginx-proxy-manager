@@ -234,10 +234,14 @@ export interface PassthroughHost {
 	domainNames: string[];
 	forwardingHost: string;
 	forwardingPort: number;
+	certificateId: number;
 	meta: Record<string, any>;
 	enabled: boolean;
+	// Whether a sync secret exists. The secret itself is only shown when it is made.
+	syncEnabled?: boolean;
 	// Expansions:
 	owner?: User;
+	certificate?: Certificate;
 }
 
 export interface Setting {

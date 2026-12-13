@@ -13,7 +13,7 @@ import Table from "./Table";
 export default function TableWrapper() {
 	const queryClient = useQueryClient();
 	const [search, setSearch] = useState("");
-	const { isFetching, isLoading, isError, error, data } = usePassthroughHosts(["owner"]);
+	const { isFetching, isLoading, isError, error, data } = usePassthroughHosts(["owner", "certificate"]);
 
 	if (isLoading) {
 		return <LoadingPage />;

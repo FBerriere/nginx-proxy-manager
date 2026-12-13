@@ -19,7 +19,8 @@
 			"schema": {
 				"type": "string",
 				"enum": [
-					"owner"
+					"owner",
+					"certificate"
 				]
 			}
 		}
@@ -46,7 +47,9 @@
 										"nginx_online": true,
 										"nginx_err": null
 									},
-									"enabled": true
+									"enabled": true,
+									"certificate_id": 0,
+									"sync_enabled": false
 								}
 							]
 						}

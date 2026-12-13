@@ -4,6 +4,7 @@
 import { Model } from "objection";
 import db from "../db.js";
 import { convertBoolFieldsToInt, convertIntFieldsToBool } from "../lib/helpers.js";
+import Certificate from "./certificate.js";
 import now from "./now_helper.js";
 import User from "./user.js";
 
@@ -54,11 +55,11 @@ class PassthroughHost extends Model {
 	}
 
 	static get defaultAllowGraph() {
-		return "[owner]";
+		return "[owner,certificate]";
 	}
 
 	static get defaultExpand() {
-		return ["owner"];
+		return ["certificate", "owner"];
 	}
 
 	static get relationMappings() {
@@ -72,6 +73,17 @@ class PassthroughHost extends Model {
 				},
 				modify: (qb) => {
 					qb.where("user.is_deleted", 0);
+				},
+			},
+			certificate: {
+				relation: Model.HasOneRelation,
+				modelClass: Certificate,
+				join: {
+					from: "passthrough_host.certificate_id",
+					to: "certificate.id",
+				},
+				modify: (qb) => {
+					qb.where("certificate.is_deleted", 0);
 				},
 			},
 		};

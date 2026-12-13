@@ -1,0 +1,87 @@
+{
+	"operationId": "getPassthroughHostCertificate",
+	"summary": "Download the certificate of a Passthrough Host",
+	"description": "For the destination server, not for users. Authenticated with the token derived from the host's sync secret, in the X-Sync-Token header. The file's password is derived from the same secret.",
+	"tags": [
+		"passthrough-hosts"
+	],
+	"security": [],
+	"parameters": [
+		{
+			"in": "path",
+			"name": "hostID",
+			"description": "The ID of the Passthrough Host",
+			"schema": {
+				"type": "integer",
+				"minimum": 1
+			},
+			"required": true,
+			"example": 1
+		},
+		{
+			"in": "header",
+			"name": "X-Sync-Token",
+			"description": "SHA-256, in hex, of \"npm-sync-token:\" followed by the sync secret",
+			"required": true,
+			"schema": {
+				"type": "string"
+			}
+		},
+		{
+			"in": "query",
+			"name": "have",
+			"description": "SHA-1 thumbprint of the certificate already installed",
+			"schema": {
+				"type": "string"
+			}
+		},
+		{
+			"in": "query",
+			"name": "legacy",
+			"description": "Use encryption that Windows Server 2016 and older can open",
+			"schema": {
+				"type": "string",
+				"enum": [
+					"1",
+					"true"
+				]
+			}
+		}
+	],
+	"responses": {
+		"200": {
+			"description": "The certificate, its chain and its key as a PKCS#12 file",
+			"content": {
+				"application/x-pkcs12": {
+					"schema": {
+						"type": "string",
+						"format": "binary"
+					}
+				}
+			}
+		},
+		"304": {
+			"description": "The certificate with the thumbprint given in \"have\" is still the current one"
+		},
+		"403": {
+			"description": "403 response",
+			"content": {
+				"application/json": {
+					"examples": {
+						"default": {
+							"value": {
+								"error": {
+									"code": 403,
+									"message": "Permission Denied"
+								}
+							}
+						}
+					},
+					"schema": {
+						"$ref": "../../../../../components/error.json"
+					}
+				}
+			}
+		}
+	}
+}

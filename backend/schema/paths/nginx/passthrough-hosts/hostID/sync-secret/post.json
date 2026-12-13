@@ -1,0 +1,57 @@
+{
+	"operationId": "createPassthroughHostSyncSecret",
+	"summary": "Create the Sync Secret of a Passthrough Host",
+	"description": "The destination server uses it to fetch the certificate. A previous secret stops working. The secret is only shown in this response.",
+	"tags": [
+		"passthrough-hosts"
+	],
+	"security": [
+		{
+			"bearerAuth": [
+				"admin"
+			]
+		}
+	],
+	"parameters": [
+		{
+			"in": "path",
+			"name": "hostID",
+			"description": "The ID of the Passthrough Host",
+			"schema": {
+				"type": "integer",
+				"minimum": 1
+			},
+			"required": true,
+			"example": 1
+		}
+	],
+	"responses": {
+		"201": {
+			"description": "201 response",
+			"content": {
+				"application/json": {
+					"examples": {
+						"default": {
+							"value": {
+								"secret": "0f2d6c0e7a9b4d1c8e3f5a6b7c8d9e0f1a2b3c4d5e6f708192a3b4c5d6e7f809"
+							}
+						}
+					},
+					"schema": {
+						"type": "object",
+						"additionalProperties": false,
+						"required": [
+							"secret"
+						],
+						"properties": {
+							"secret": {
+								"type": "string",
+								"pattern": "^[0-9a-f]{64}$"
+							}
+						}
+					}
+				}
+			}
+		}
+	}
+}

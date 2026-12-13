@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { getPassthroughHosts, type PassthroughHost } from "src/api/backend";
+import { getPassthroughHosts, type HostExpansion, type PassthroughHost } from "src/api/backend";
 
-const fetchPassthroughHosts = (expand?: "owner"[]) => {
+const fetchPassthroughHosts = (expand?: HostExpansion[]) => {
 	return getPassthroughHosts(expand);
 };
 
-const usePassthroughHosts = (expand?: "owner"[], options = {}) => {
+const usePassthroughHosts = (expand?: HostExpansion[], options = {}) => {
 	return useQuery<PassthroughHost[], Error>({
 		queryKey: ["passthrough-hosts", { expand }],
 		queryFn: () => fetchPassthroughHosts(expand),

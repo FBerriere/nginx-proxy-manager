@@ -635,11 +635,38 @@
 	"passthrough-host": {
 		"defaultMessage": "Läbilaske-host"
 	},
+	"passthrough-host.certificate.help": {
+		"defaultMessage": "Valikuline. Kui siin on valitud sertifikaat, saab sihtserver selle sellest serverist alla laadida, nii et seda taotletakse ja uuendatakse ühes kohas."
+	},
 	"passthrough-host.help": {
 		"defaultMessage": "Nende nimede TLS-ühendused pordil 443 antakse sellele hostile muutmata edasi. Sertifikaat peab olema paigaldatud sellesse hosti."
 	},
 	"passthrough-host.offline": {
 		"defaultMessage": "Salvestatud, kuid nginx ei võtnud selle hostiga seadistust vastu. Vaata veergu Olek."
+	},
+	"passthrough-host.sync.generate": {
+		"defaultMessage": "Loo sünkroonimise saladus"
+	},
+	"passthrough-host.sync.help": {
+		"defaultMessage": "Käivita skript selle käsuga sihtserveris administraatorina. See paigaldab sertifikaadi ja kontrollib iga päev, kas on olemas uus. Saladust uuesti ei näidata."
+	},
+	"passthrough-host.sync.revoke": {
+		"defaultMessage": "Tühista"
+	},
+	"passthrough-host.sync.save-first": {
+		"defaultMessage": "Salvesta see host esmalt koos sertifikaadiga."
+	},
+	"passthrough-host.sync.script": {
+		"defaultMessage": "Laadi skript alla"
+	},
+	"passthrough-host.sync.status-off": {
+		"defaultMessage": "Sünkroonimise saladust veel pole. Sihtserver vajab seda sertifikaadi allalaadimiseks."
+	},
+	"passthrough-host.sync.status-on": {
+		"defaultMessage": "Sünkroonimise saladus on olemas. Uue loomine muudab vana kehtetuks."
+	},
+	"passthrough-host.sync.title": {
+		"defaultMessage": "Sertifikaadi sünkroonimine"
 	},
 	"passthrough-hosts": {
 		"defaultMessage": "Läbilaske-hostid"

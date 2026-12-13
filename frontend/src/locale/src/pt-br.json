@@ -635,11 +635,38 @@
 	"passthrough-host": {
 		"defaultMessage": "Passthrough Host"
 	},
+	"passthrough-host.certificate.help": {
+		"defaultMessage": "Opcional. Com um certificado escolhido aqui, o servidor de destino pode buscá-lo neste servidor, para que seja solicitado e renovado em um só lugar."
+	},
 	"passthrough-host.help": {
 		"defaultMessage": "As conexões TLS na porta 443 para estes nomes são entregues a este host sem alterações. O certificado precisa estar instalado nesse host."
 	},
 	"passthrough-host.offline": {
 		"defaultMessage": "Salvo, mas o nginx não aceitou a configuração com este host. Veja a coluna Status."
+	},
+	"passthrough-host.sync.generate": {
+		"defaultMessage": "Gerar segredo de sincronização"
+	},
+	"passthrough-host.sync.help": {
+		"defaultMessage": "Execute o script com este comando no servidor de destino, como administrador. Ele instala o certificado e verifica todos os dias se há um novo. O segredo não será mostrado novamente."
+	},
+	"passthrough-host.sync.revoke": {
+		"defaultMessage": "Revogar"
+	},
+	"passthrough-host.sync.save-first": {
+		"defaultMessage": "Salve primeiro este host com um certificado."
+	},
+	"passthrough-host.sync.script": {
+		"defaultMessage": "Baixar script"
+	},
+	"passthrough-host.sync.status-off": {
+		"defaultMessage": "Ainda não há segredo de sincronização. O servidor de destino precisa de um para buscar o certificado."
+	},
+	"passthrough-host.sync.status-on": {
+		"defaultMessage": "Existe um segredo de sincronização. Gerar um novo invalida o anterior."
+	},
+	"passthrough-host.sync.title": {
+		"defaultMessage": "Sincronização do certificado"
 	},
 	"passthrough-hosts": {
 		"defaultMessage": "Passthrough Hosts"

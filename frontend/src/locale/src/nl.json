@@ -635,11 +635,38 @@
 	"passthrough-host": {
 		"defaultMessage": "Passthrough Host"
 	},
+	"passthrough-host.certificate.help": {
+		"defaultMessage": "Optioneel. Kies je hier een certificaat, dan kan de doelserver het bij deze server ophalen. Zo wordt het op één plaats aangevraagd en verlengd."
+	},
 	"passthrough-host.help": {
 		"defaultMessage": "TLS-verbindingen op poort 443 voor deze namen gaan ongewijzigd naar deze host. Het certificaat moet op die host zelf staan."
 	},
 	"passthrough-host.offline": {
 		"defaultMessage": "Opgeslagen, maar nginx aanvaardde de configuratie met deze host niet. Zie de kolom Status."
+	},
+	"passthrough-host.sync.generate": {
+		"defaultMessage": "Sync-geheim genereren"
+	},
+	"passthrough-host.sync.help": {
+		"defaultMessage": "Voer het script met dit commando uit op de doelserver, als administrator. Het installeert het certificaat en controleert elke dag of er een nieuw is. Het geheim wordt niet opnieuw getoond."
+	},
+	"passthrough-host.sync.revoke": {
+		"defaultMessage": "Intrekken"
+	},
+	"passthrough-host.sync.save-first": {
+		"defaultMessage": "Sla deze host eerst op met een certificaat."
+	},
+	"passthrough-host.sync.script": {
+		"defaultMessage": "Script downloaden"
+	},
+	"passthrough-host.sync.status-off": {
+		"defaultMessage": "Nog geen sync-geheim. De doelserver heeft er een nodig om het certificaat op te halen."
+	},
+	"passthrough-host.sync.status-on": {
+		"defaultMessage": "Er bestaat een sync-geheim. Een nieuw genereren maakt het oude ongeldig."
+	},
+	"passthrough-host.sync.title": {
+		"defaultMessage": "Certificaat-sync"
 	},
 	"passthrough-hosts": {
 		"defaultMessage": "Passthrough Hosts"

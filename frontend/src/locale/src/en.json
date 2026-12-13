@@ -635,11 +635,38 @@
 	"passthrough-host": {
 		"defaultMessage": "Passthrough Host"
 	},
+	"passthrough-host.certificate.help": {
+		"defaultMessage": "Optional. With a certificate chosen here, the destination server can fetch it from this server, so it is requested and renewed in one place."
+	},
 	"passthrough-host.help": {
 		"defaultMessage": "TLS connections on port 443 for these names are handed to this host untouched. It must hold the certificate itself."
 	},
 	"passthrough-host.offline": {
 		"defaultMessage": "Saved, but nginx did not accept the configuration with this host in it. See the Status column."
+	},
+	"passthrough-host.sync.generate": {
+		"defaultMessage": "Generate sync secret"
+	},
+	"passthrough-host.sync.help": {
+		"defaultMessage": "Run the script with this command on the destination server, as administrator. It installs the certificate and checks for a new one every day. The secret is not shown again."
+	},
+	"passthrough-host.sync.revoke": {
+		"defaultMessage": "Revoke"
+	},
+	"passthrough-host.sync.save-first": {
+		"defaultMessage": "Save this host with a certificate first."
+	},
+	"passthrough-host.sync.script": {
+		"defaultMessage": "Download script"
+	},
+	"passthrough-host.sync.status-off": {
+		"defaultMessage": "No sync secret yet. The destination server needs one to fetch the certificate."
+	},
+	"passthrough-host.sync.status-on": {
+		"defaultMessage": "A sync secret exists. Generating a new one stops the old one from working."
+	},
+	"passthrough-host.sync.title": {
+		"defaultMessage": "Certificate sync"
 	},
 	"passthrough-hosts": {
 		"defaultMessage": "Passthrough Hosts"

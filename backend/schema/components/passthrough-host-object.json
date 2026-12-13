@@ -38,12 +38,31 @@
 			"maximum": 65535,
 			"example": 443
 		},
+		"certificate_id": {
+			"$ref": "../common.json#/properties/certificate_id"
+		},
 		"enabled": {
 			"$ref": "../common.json#/properties/enabled"
 		},
 		"meta": {
 			"type": "object",
 			"example": {}
+		},
+		"sync_enabled": {
+			"type": "boolean",
+			"description": "Whether a sync secret exists, with which the destination can fetch the certificate",
+			"example": false
+		},
+		"certificate": {
+			"oneOf": [
+				{
+					"type": "null"
+				},
+				{
+					"$ref": "./certificate-object.json"
+				}
+			],
+			"example": null
 		},
 		"owner": {
 			"$ref": "./user-object.json"

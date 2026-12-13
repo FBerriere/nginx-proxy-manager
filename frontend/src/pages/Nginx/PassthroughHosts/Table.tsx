@@ -2,7 +2,13 @@ import { IconDotsVertical, IconEdit, IconPower, IconTrash } from "@tabler/icons-
 import { createColumnHelper, type SortingState, useTable } from "@tanstack/react-table";
 import { useMemo, useState } from "react";
 import type { PassthroughHost } from "src/api/backend";
-import { DomainsFormatter, EmptyData, GravatarFormatter, TrueFalseFormatter } from "src/components";
+import {
+	CertificateFormatter,
+	DomainsFormatter,
+	EmptyData,
+	GravatarFormatter,
+	TrueFalseFormatter,
+} from "src/components";
 import { type Features, features } from "src/components/Table/features";
 import { TableLayout } from "src/components/Table/TableLayout";
 import { intl, T } from "src/locale";
@@ -56,6 +62,15 @@ export default function Table({ data, isFetching, isFiltered, onEdit, onDelete, 
 				cell: (info: any) => {
 					const value = info.getValue();
 					return `${value.forwardingHost}:${value.forwardingPort}`;
+				},
+			}),
+			columnHelper.accessor((row: any) => row.certificate, {
+				id: "certificate",
+				enableSorting: false,
+				header: intl.formatMessage({ id: "column.ssl" }),
+				cell: (info: any) => {
+					// Without one here, the destination looks after its own certificate
+					return info.getValue() ? <CertificateFormatter certificate={info.getValue()} /> : "-";
 				},
 			}),
 			columnHelper.accessor((row: any) => row, {

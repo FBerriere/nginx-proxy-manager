@@ -14,6 +14,11 @@ Because the connection is not decrypted here:
 - Access Lists, custom locations and anything else that looks inside the request
   do not apply.
 
+To keep that certificate in one place, choose a certificate on the SSL tab and
+generate a sync secret. The destination server then fetches the certificate from
+here whenever it has been renewed. A PowerShell script for a Remote Desktop Gateway
+can be downloaded from the same tab.
+
 Port 80 is not affected. You can still add a Proxy Host or Redirection Host for
 the same name, for example to redirect http to https.
 

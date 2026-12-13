@@ -43,6 +43,9 @@
 						"forwarding_port": {
 							"$ref": "../../../../components/passthrough-host-object.json#/properties/forwarding_port"
 						},
+						"certificate_id": {
+							"$ref": "../../../../components/passthrough-host-object.json#/properties/certificate_id"
+						},
 						"meta": {
 							"$ref": "../../../../components/passthrough-host-object.json#/properties/meta"
 						}
@@ -72,7 +75,9 @@
 									"nginx_online": true,
 									"nginx_err": null
 								},
-								"enabled": true
+								"enabled": true,
+								"certificate_id": 0,
+								"sync_enabled": false
 							}
 						}
 					},

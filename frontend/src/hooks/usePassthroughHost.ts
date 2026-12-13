@@ -16,11 +16,12 @@ const fetchPassthroughHost = (id: number | "new") => {
 			domainNames: [],
 			forwardingHost: "",
 			forwardingPort: 443,
+			certificateId: 0,
 			meta: {},
 			enabled: true,
 		} as PassthroughHost);
 	}
-	return getPassthroughHost(id, ["owner"]);
+	return getPassthroughHost(id, ["owner", "certificate"]);
 };
 
 const usePassthroughHost = (id: number | "new", options = {}) => {
