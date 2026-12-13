@@ -2,6 +2,8 @@ import fs from "node:fs";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import errs from "../lib/error.js";
+import { paths as geoPaths } from "../lib/geoip.js";
+import { serial } from "../lib/serial.js";
 import { defaultListenConfig, getTemplateData, isActive, paths } from "../lib/sni-passthrough.js";
 import utils from "../lib/utils.js";
 import { debug, nginx as logger } from "../logger.js";
@@ -9,6 +11,7 @@ import deadHostModel from "../models/dead_host.js";
 import passthroughHostModel from "../models/passthrough_host.js";
 import proxyHostModel from "../models/proxy_host.js";
 import redirectionHostModel from "../models/redirection_host.js";
+import { loadGeoState } from "./geo-policy-data.js";
 import internalNginx from "./nginx.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -20,10 +23,6 @@ const httpsHostTypes = [
 	["redirection_host", redirectionHostModel, "[certificate]"],
 	["dead_host", deadHostModel, "[certificate]"],
 ];
-
-// Changes are applied one at a time: two of them rewriting every host config at once would
-// leave nginx with a mix of both.
-let queue = Promise.resolve();
 
 /**
  * @param   {Error}  err
@@ -47,7 +46,15 @@ const renderStreamConfig = async (hosts) => {
 		return null;
 	}
 	const template = fs.readFileSync(`${__dirname}/../templates/sni_passthrough.conf`, { encoding: "utf8" });
-	const data = getTemplateData(hosts, internalNginx.ipv6Enabled());
+
+	// Geo policies only once their config is in place: it is what loads the geoip2 module
+	let geo;
+	if (fs.existsSync(geoPaths.httpConfig) && fs.existsSync(geoPaths.database)) {
+		const state = await loadGeoState();
+		geo = { policies: state.policies, byHost: state.passthroughHosts };
+	}
+
+	const data = getTemplateData(hosts, internalNginx.ipv6Enabled(), geo);
 	return utils.getRenderEngine().parseAndRender(template, data);
 };
 
@@ -116,6 +123,19 @@ const patchMeta = async (id, meta, changes) => {
 };
 
 /**
+ * The passthrough hosts that belong in the config: enabled, and not refused by nginx before.
+ * Hosts that failed stay out until they are saved again, otherwise one bad host would make
+ * every later change fail too.
+ *
+ * @param   {Number}  [changedId]  is given another chance
+ * @returns {Promise<{rows: Array, wanted: Array}>}
+ */
+const wantedHosts = async (changedId) => {
+	const rows = await passthroughHostModel.query().where("is_deleted", 0).andWhere("enabled", 1).orderBy("id", "ASC");
+	return { rows, wanted: rows.filter((row) => row.id === changedId || row.meta?.nginx_online !== false) };
+};
+
+/**
  * @param   {Number}  [changedId]
  * @returns {Promise<Object|null>}
  */
@@ -123,11 +143,8 @@ const apply = async (changedId) => {
 	// If nginx is broken already, it isn't this change that broke it. Leave everything alone.
 	await internalNginx.test();
 
-	const rows = await passthroughHostModel.query().where("is_deleted", 0).andWhere("enabled", 1).orderBy("id", "ASC");
+	const { rows, wanted } = await wantedHosts(changedId);
 	const changed = rows.find((row) => row.id === changedId) || null;
-	// Hosts that failed before stay out until they are saved again, otherwise one bad host
-	// would make every later change fail too
-	const wanted = rows.filter((row) => row.id === changedId || row.meta?.nginx_online !== false);
 
 	const previous = isActive() ? fs.readFileSync(paths.streamConfig, { encoding: "utf8" }) : null;
 	let meta = null;
@@ -175,10 +192,20 @@ const internalSniPassthrough = {
 	 * @param   {Number}  [changedId]  the passthrough host that was created, updated or enabled
 	 * @returns {Promise<Object|null>} the new meta of that host
 	 */
-	apply: (changedId) => {
-		const run = queue.then(() => apply(changedId));
-		queue = run.catch(() => {});
-		return run;
+	apply: (changedId) => serial(() => apply(changedId)),
+
+	/**
+	 * The stream config as it should be right now, for a caller that is already applying a
+	 * change of its own (the geo policies) and tests and reloads nginx itself.
+	 *
+	 * @returns {Promise<String|null>}  null while the passthrough is not active
+	 */
+	currentStreamConfig: async () => {
+		if (!isActive()) {
+			return null;
+		}
+		const { wanted } = await wantedHosts();
+		return renderStreamConfig(wanted);
 	},
 };
 

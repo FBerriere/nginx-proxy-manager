@@ -27,6 +27,7 @@ const RedirectionHosts = lazy(() => import("src/pages/Nginx/RedirectionHosts"));
 const DeadHosts = lazy(() => import("src/pages/Nginx/DeadHosts"));
 const Streams = lazy(() => import("src/pages/Nginx/Streams"));
 const PassthroughHosts = lazy(() => import("src/pages/Nginx/PassthroughHosts"));
+const GeoPolicies = lazy(() => import("src/pages/GeoPolicies"));
 
 function Router() {
 	const health = useHealth();
@@ -66,6 +67,7 @@ function Router() {
 							<Route path="/login" element={<Navigate to="/" replace />} />
 							<Route path="/certificates" element={<Certificates />} />
 							<Route path="/access" element={<Access />} />
+							<Route path="/geo-policies" element={<GeoPolicies />} />
 							<Route path="/audit-log" element={<AuditLog />} />
 							<Route path="/logs" element={<Logs />} />
 							<Route path="/settings" element={<Settings />} />

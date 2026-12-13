@@ -440,6 +440,33 @@
 	"form.unsaved-changes": {
 		"defaultMessage": "Je hebt niet-opgeslagen wijzigingen. Weet je zeker dat je ze wilt weggooien?"
 	},
+	"geo-policies": {
+		"defaultMessage": "Geo Policies"
+	},
+	"geo-policy": {
+		"defaultMessage": "Geo Policy"
+	},
+	"geo-policy.countries": {
+		"defaultMessage": "Landen"
+	},
+	"geo-policy.database.missing": {
+		"defaultMessage": "Nog geen landendatabase. Die wordt gedownload wanneer de eerste policy wordt opgeslagen"
+	},
+	"geo-policy.database.update": {
+		"defaultMessage": "Database bijwerken"
+	},
+	"geo-policy.database.updated": {
+		"defaultMessage": "Landendatabase van {date}"
+	},
+	"geo-policy.help": {
+		"defaultMessage": "Een host kan één Geo Policy hebben. Adressen zonder bekend land, zoals die van je eigen netwerk, worden altijd toegelaten."
+	},
+	"geo-policy.mode.allow": {
+		"defaultMessage": "Alleen deze landen toelaten"
+	},
+	"geo-policy.mode.block": {
+		"defaultMessage": "Deze landen blokkeren"
+	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Veelvoorkomende kwetsbaarheden blokkeren"
 	},

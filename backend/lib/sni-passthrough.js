@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import net from "node:net";
+import { getPolicyData, paths as geoPaths } from "./geoip.js";
 import { isTokenSafe } from "./nginx-values.js";
 
 /**
@@ -107,10 +108,14 @@ export const defaultListenConfig = (active, ipv6) => {
  *
  * @param   {Array}    hosts
  * @param   {Boolean}  ipv6
+ * @param   {Object}   [geo]           geo policies, when the GeoIP database is there to use
+ * @param   {Array}    [geo.policies]  rows
+ * @param   {Map}      [geo.byHost]    passthrough host id => geo policy id
  * @returns {Object}
  * @throws  {Error}
  */
-export const getTemplateData = (hosts, ipv6) => {
+export const getTemplateData = (hosts, ipv6, geo) => {
+	const usedPolicies = new Map();
 	const taken = new Map();
 	const rendered = [];
 
@@ -146,8 +151,15 @@ export const getTemplateData = (hosts, ipv6) => {
 			);
 		}
 
+		// A policy that was deleted since leaves the host open, like a host without one
+		const policy = geo?.policies?.find((row) => row.id === geo.byHost?.get(id));
+		if (policy) {
+			usedPolicies.set(policy.id, getPolicyData(policy));
+		}
+
 		rendered.push({
 			id,
+			geo_policy_id: policy ? policy.id : 0,
 			domain_names: names,
 			// nginx needs the brackets to tell an IPv6 address from its port
 			forwarding_host: net.isIPv6(host.forwarding_host) ? `[${host.forwarding_host}]` : host.forwarding_host,
@@ -160,5 +172,14 @@ export const getTemplateData = (hosts, ipv6) => {
 		https_socket: paths.httpsSocket,
 		passthrough_socket: paths.passthroughSocket,
 		hosts: rendered,
+		// Only when a host here has a policy: without one the stream config has no need for the
+		// geoip2 module, and must not depend on it being loaded
+		geo: usedPolicies.size
+			? {
+					database: geoPaths.database,
+					reject_socket: geoPaths.rejectSocket,
+					policies: [...usedPolicies.values()].sort((a, b) => a.id - b.id),
+				}
+			: null,
 	};
 };

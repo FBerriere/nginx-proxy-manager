@@ -71,3 +71,4 @@ export * from "./getPassthroughHosts";
 export * from "./togglePassthroughHost";
 export * from "./updatePassthroughHost";
 export * from "./passthroughHostSyncSecret";
+export * from "./geoPolicies";

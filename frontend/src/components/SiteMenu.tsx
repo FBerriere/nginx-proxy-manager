@@ -68,6 +68,11 @@ const menuItems: MenuItem[] = [
 				permissionSection: ADMIN,
 			},
 			{
+				to: "/geo-policies",
+				label: "geo-policies",
+				permissionSection: ADMIN,
+			},
+			{
 				to: "/nginx/404",
 				label: "dead-hosts",
 				permissionSection: DEAD_HOSTS,

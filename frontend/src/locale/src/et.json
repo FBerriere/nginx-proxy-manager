@@ -440,6 +440,33 @@
 	"form.unsaved-changes": {
 		"defaultMessage": "Sul on salvestamata muudatusi. Kas oled kindel, et soovid need tühistada?"
 	},
+	"geo-policies": {
+		"defaultMessage": "Geopoliitikad"
+	},
+	"geo-policy": {
+		"defaultMessage": "Geopoliitika"
+	},
+	"geo-policy.countries": {
+		"defaultMessage": "Riigid"
+	},
+	"geo-policy.database.missing": {
+		"defaultMessage": "Riikide andmebaasi veel pole. See laaditakse alla esimese poliitika salvestamisel"
+	},
+	"geo-policy.database.update": {
+		"defaultMessage": "Uuenda andmebaasi"
+	},
+	"geo-policy.database.updated": {
+		"defaultMessage": "Riikide andmebaas seisuga {date}"
+	},
+	"geo-policy.help": {
+		"defaultMessage": "Hostil saab olla üks geopoliitika. Aadressid, mille riik pole teada, näiteks sinu enda võrgu omad, on alati lubatud."
+	},
+	"geo-policy.mode.allow": {
+		"defaultMessage": "Luba ainult need riigid"
+	},
+	"geo-policy.mode.block": {
+		"defaultMessage": "Blokeeri need riigid"
+	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Blokeeri levinud ründed"
 	},

@@ -347,6 +347,33 @@
 	"footer.github-fork": {
 		"defaultMessage": "Faz fork no GitHub"
 	},
+	"geo-policies": {
+		"defaultMessage": "Geo Policies"
+	},
+	"geo-policy": {
+		"defaultMessage": "Geo Policy"
+	},
+	"geo-policy.countries": {
+		"defaultMessage": "Países"
+	},
+	"geo-policy.database.missing": {
+		"defaultMessage": "Ainda não existe base de dados de países. É descarregada quando a primeira política é guardada"
+	},
+	"geo-policy.database.update": {
+		"defaultMessage": "Atualizar base de dados"
+	},
+	"geo-policy.database.updated": {
+		"defaultMessage": "Base de dados de países de {date}"
+	},
+	"geo-policy.help": {
+		"defaultMessage": "Um host pode ter uma Geo Policy. Endereços sem país conhecido, como os da sua própria rede, são sempre permitidos."
+	},
+	"geo-policy.mode.allow": {
+		"defaultMessage": "Permitir apenas estes países"
+	},
+	"geo-policy.mode.block": {
+		"defaultMessage": "Bloquear estes países"
+	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Bloquear Exploits Comuns"
 	},

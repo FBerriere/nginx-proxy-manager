@@ -1,4 +1,14 @@
-import { IconArrowsCross, IconArrowsRightLeft, IconBolt, IconBoltOff, IconDisc, IconLock, IconShield, IconUser } from "@tabler/icons-react";
+import {
+	IconArrowsCross,
+	IconArrowsRightLeft,
+	IconBolt,
+	IconBoltOff,
+	IconDisc,
+	IconLock,
+	IconShield,
+	IconUser,
+	IconWorld,
+} from "@tabler/icons-react";
 import cn from "classnames";
 import type { AuditLog } from "src/api/backend";
 import { useLocaleState } from "src/context";
@@ -7,6 +17,7 @@ import { formatDateTime, T } from "src/locale";
 const getEventValue = (event: AuditLog) => {
 	switch (event.objectType) {
 		case "access-list":
+		case "geo-policy":
 		case "user":
 			return event.meta?.name;
 		case "proxy-host":
@@ -55,6 +66,9 @@ const getIcon = (row: AuditLog) => {
 			break;
 		case "passthrough-host":
 			ico = <IconArrowsRightLeft size={16} className={c} />;
+			break;
+		case "geo-policy":
+			ico = <IconWorld size={16} className={c} />;
 			break;
 		case "access-list":
 			ico = <IconLock size={16} className={c} />;

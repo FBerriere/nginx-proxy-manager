@@ -57,6 +57,10 @@
 			"description": "Endpoints related to Passthrough Hosts"
 		},
 		{
+			"name": "geo-policies",
+			"description": "Endpoints related to Geo Policies"
+		},
+		{
 			"name": "reports",
 			"description": "Endpoints for viewing reports"
 		},
@@ -320,6 +324,33 @@
 		"/nginx/passthrough-hosts/{hostID}/certificate": {
 			"get": {
 				"$ref": "./paths/nginx/passthrough-hosts/hostID/certificate/get.json"
+			}
+		},
+		"/nginx/geo-policies": {
+			"get": {
+				"$ref": "./paths/nginx/geo-policies/get.json"
+			},
+			"post": {
+				"$ref": "./paths/nginx/geo-policies/post.json"
+			}
+		},
+		"/nginx/geo-policies/database": {
+			"get": {
+				"$ref": "./paths/nginx/geo-policies/database/get.json"
+			},
+			"post": {
+				"$ref": "./paths/nginx/geo-policies/database/post.json"
+			}
+		},
+		"/nginx/geo-policies/{policyID}": {
+			"get": {
+				"$ref": "./paths/nginx/geo-policies/policyID/get.json"
+			},
+			"put": {
+				"$ref": "./paths/nginx/geo-policies/policyID/put.json"
+			},
+			"delete": {
+				"$ref": "./paths/nginx/geo-policies/policyID/delete.json"
 			}
 		},
 		"/reports/hosts": {

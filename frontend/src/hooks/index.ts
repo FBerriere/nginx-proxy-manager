@@ -8,6 +8,7 @@ export * from "./useCheckVersion";
 export * from "./useDeadHost";
 export * from "./useDeadHosts";
 export * from "./useDnsProviders";
+export * from "./useGeoPolicies";
 export * from "./useHealth";
 export * from "./useHostReport";
 export * from "./useLogSources";

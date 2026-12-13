@@ -440,6 +440,33 @@
 	"form.unsaved-changes": {
 		"defaultMessage": "Bạn có các thay đổi chưa được lưu. Bạn có chắc chắn muốn hủy bỏ chúng không?"
 	},
+	"geo-policies": {
+		"defaultMessage": "Chính sách địa lý"
+	},
+	"geo-policy": {
+		"defaultMessage": "Chính sách địa lý"
+	},
+	"geo-policy.countries": {
+		"defaultMessage": "Quốc gia"
+	},
+	"geo-policy.database.missing": {
+		"defaultMessage": "Chưa có cơ sở dữ liệu quốc gia. Dữ liệu sẽ được tải về khi lưu chính sách đầu tiên"
+	},
+	"geo-policy.database.update": {
+		"defaultMessage": "Cập nhật cơ sở dữ liệu"
+	},
+	"geo-policy.database.updated": {
+		"defaultMessage": "Cơ sở dữ liệu quốc gia ngày {date}"
+	},
+	"geo-policy.help": {
+		"defaultMessage": "Mỗi máy chủ có thể có một chính sách địa lý. Địa chỉ không xác định được quốc gia, chẳng hạn địa chỉ trong mạng của bạn, luôn được cho phép."
+	},
+	"geo-policy.mode.allow": {
+		"defaultMessage": "Chỉ cho phép các quốc gia này"
+	},
+	"geo-policy.mode.block": {
+		"defaultMessage": "Chặn các quốc gia này"
+	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Chặn các hoạt động khai thác phổ biến"
 	},

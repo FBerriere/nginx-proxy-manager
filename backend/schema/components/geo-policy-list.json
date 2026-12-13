@@ -1,0 +1,7 @@
+{
+	"type": "array",
+	"description": "Geo Policies list",
+	"items": {
+		"$ref": "./geo-policy-object.json"
+	}
+}

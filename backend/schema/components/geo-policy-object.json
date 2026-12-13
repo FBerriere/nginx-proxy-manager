@@ -1,0 +1,93 @@
+{
+	"type": "object",
+	"description": "Geo Policy object",
+	"required": [
+		"id",
+		"created_on",
+		"modified_on",
+		"owner_user_id",
+		"name",
+		"mode",
+		"countries",
+		"proxy_host_ids",
+		"passthrough_host_ids",
+		"meta"
+	],
+	"additionalProperties": false,
+	"properties": {
+		"id": {
+			"$ref": "../common.json#/properties/id"
+		},
+		"created_on": {
+			"$ref": "../common.json#/properties/created_on"
+		},
+		"modified_on": {
+			"$ref": "../common.json#/properties/modified_on"
+		},
+		"owner_user_id": {
+			"$ref": "../common.json#/properties/user_id"
+		},
+		"name": {
+			"type": "string",
+			"minLength": 1,
+			"maxLength": 100,
+			"example": "Benelux only"
+		},
+		"mode": {
+			"type": "string",
+			"description": "allow: only the listed countries get in. block: all but the listed countries get in.",
+			"enum": [
+				"allow",
+				"block"
+			],
+			"example": "allow"
+		},
+		"countries": {
+			"type": "array",
+			"description": "ISO 3166-1 alpha-2 country codes",
+			"minItems": 1,
+			"maxItems": 300,
+			"uniqueItems": true,
+			"items": {
+				"type": "string",
+				"pattern": "^[A-Za-z]{2}$"
+			},
+			"example": [
+				"BE",
+				"NL",
+				"LU"
+			]
+		},
+		"proxy_host_ids": {
+			"type": "array",
+			"uniqueItems": true,
+			"maxItems": 1000,
+			"items": {
+				"type": "integer",
+				"minimum": 1
+			},
+			"description": "Proxy Hosts this policy applies to",
+			"example": [
+				1
+			]
+		},
+		"passthrough_host_ids": {
+			"type": "array",
+			"uniqueItems": true,
+			"maxItems": 1000,
+			"items": {
+				"type": "integer",
+				"minimum": 1
+			},
+			"description": "Passthrough Hosts this policy applies to",
+			"example": []
+		},
+		"meta": {
+			"type": "object",
+			"example": {}
+		},
+		"owner": {
+			"$ref": "./user-object.json"
+		}
+	}
+}

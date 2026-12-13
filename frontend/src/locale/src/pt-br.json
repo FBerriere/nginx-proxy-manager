@@ -440,6 +440,33 @@
 	"form.unsaved-changes": {
 		"defaultMessage": "Há alterações não salvas. Tem certeza de que deseja descartá-las?"
 	},
+	"geo-policies": {
+		"defaultMessage": "Geo Policies"
+	},
+	"geo-policy": {
+		"defaultMessage": "Geo Policy"
+	},
+	"geo-policy.countries": {
+		"defaultMessage": "Países"
+	},
+	"geo-policy.database.missing": {
+		"defaultMessage": "Ainda não há banco de dados de países. Ele é baixado quando a primeira política é salva"
+	},
+	"geo-policy.database.update": {
+		"defaultMessage": "Atualizar banco de dados"
+	},
+	"geo-policy.database.updated": {
+		"defaultMessage": "Banco de dados de países de {date}"
+	},
+	"geo-policy.help": {
+		"defaultMessage": "Um host pode ter uma Geo Policy. Endereços sem país conhecido, como os da sua própria rede, são sempre permitidos."
+	},
+	"geo-policy.mode.allow": {
+		"defaultMessage": "Permitir apenas estes países"
+	},
+	"geo-policy.mode.block": {
+		"defaultMessage": "Bloquear estes países"
+	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Bloquear Exploits Comuns"
 	},

@@ -1,0 +1,28 @@
+{
+	"type": "object",
+	"description": "The country database Geo Policies look addresses up in",
+	"required": [
+		"exists",
+		"size",
+		"modified_on"
+	],
+	"additionalProperties": false,
+	"properties": {
+		"exists": {
+			"type": "boolean",
+			"example": true
+		},
+		"size": {
+			"type": "integer",
+			"minimum": 0,
+			"example": 8388608
+		},
+		"modified_on": {
+			"type": [
+				"string",
+				"null"
+			],
+			"example": "2026-12-01T03:00:00.000Z"
+		}
+	}
+}

@@ -10,6 +10,7 @@ import utils from "../lib/utils.js";
 import { debug, nginx as logger } from "../logger.js";
 import accessListModel from "../models/access_list.js";
 import certificateModel from "../models/certificate.js";
+import { geoPolicyIdFor } from "./geo-policy-data.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
@@ -253,6 +254,9 @@ const internalNginx = {
 		const nice_host_type = internalNginx.getFileFriendlyHostType(host_type);
 
 		await internalNginx.loadRenderRelations(nice_host_type, host);
+
+		// A geo policy applies through an include in the host's config, see lib/geoip.js
+		host.geo_policy_id = await geoPolicyIdFor(nice_host_type, host.id);
 
 		// Values are written into the config as-is; refuse any that could add directives
 		assertHostRenderable(nice_host_type, host);

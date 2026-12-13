@@ -244,6 +244,29 @@ export interface PassthroughHost {
 	certificate?: Certificate;
 }
 
+export interface GeoPolicy {
+	id: number;
+	createdOn: string;
+	modifiedOn: string;
+	ownerUserId: number;
+	name: string;
+	// allow: only the listed countries get in. block: all but the listed countries get in.
+	mode: "allow" | "block";
+	// ISO 3166-1 alpha-2
+	countries: string[];
+	proxyHostIds: number[];
+	passthroughHostIds: number[];
+	meta: Record<string, any>;
+	// Expansions:
+	owner?: User;
+}
+
+export interface GeoipDatabase {
+	exists: boolean;
+	size: number;
+	modifiedOn: string | null;
+}
+
 export interface Setting {
 	id: string;
 	name?: string;

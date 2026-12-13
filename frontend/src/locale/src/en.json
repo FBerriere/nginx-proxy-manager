@@ -440,6 +440,33 @@
 	"form.unsaved-changes": {
 		"defaultMessage": "You have unsaved changes. Are you sure you want to discard them?"
 	},
+	"geo-policies": {
+		"defaultMessage": "Geo Policies"
+	},
+	"geo-policy": {
+		"defaultMessage": "Geo Policy"
+	},
+	"geo-policy.countries": {
+		"defaultMessage": "Countries"
+	},
+	"geo-policy.database.missing": {
+		"defaultMessage": "No country database yet. It is downloaded when the first policy is saved"
+	},
+	"geo-policy.database.update": {
+		"defaultMessage": "Update database"
+	},
+	"geo-policy.database.updated": {
+		"defaultMessage": "Country database of {date}"
+	},
+	"geo-policy.help": {
+		"defaultMessage": "A host can have one Geo Policy. Addresses without a known country, such as those of your own network, are always allowed."
+	},
+	"geo-policy.mode.allow": {
+		"defaultMessage": "Only allow these countries"
+	},
+	"geo-policy.mode.block": {
+		"defaultMessage": "Block these countries"
+	},
 	"host.flags.block-exploits": {
 		"defaultMessage": "Block Common Exploits"
 	},
